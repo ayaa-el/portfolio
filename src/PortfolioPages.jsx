@@ -1695,6 +1695,7 @@ function GitHubProjects({ language }) {
 
 export function ProjectsPage({ language, t }) {
   const [activeId, setActiveId] = useState("aquasmart");
+  const [activeScreenshotIndex, setActiveScreenshotIndex] = useState(0);
 
   const projectsList = [
     {
@@ -1717,6 +1718,24 @@ export function ProjectsPage({ language, t }) {
       description: localize(language, ...projectData[1].context),
       tags: ["Java", "PHP", "SQL", "UML"],
       href: githubProfileUrl,
+      screenshots: [
+        {
+          src: "/projects/naval/naval-portal.jpg",
+          label: localize(language, "Portail d'accueil", "Welcome Portal", "بوابة الدخول"),
+        },
+        {
+          src: "/projects/naval/naval-login.png",
+          label: localize(language, "Connexion ANP", "ANP Login", "تسجيل الدخول"),
+        },
+        {
+          src: "/projects/naval/naval-dashboard.png",
+          label: localize(language, "Tableau de bord", "Dashboard", "لوحة التحكم"),
+        },
+        {
+          src: "/projects/naval/naval-dossiers.jpg",
+          label: localize(language, "Suivi des dossiers", "Case Tracking", "متابعة الملفات"),
+        },
+      ],
     },
     {
       id: "emsi-catalogue",
@@ -1751,9 +1770,17 @@ export function ProjectsPage({ language, t }) {
     },
   ];
 
+  const selectProject = (id) => {
+    setActiveId(id);
+    setActiveScreenshotIndex(0);
+  };
+
   const activeProject =
     projectsList.find((item) => item.id === activeId) ?? projectsList[0];
   const ActiveIcon = activeProject.icon;
+  const activeScreenshots = activeProject.screenshots ?? [];
+  const currentScreenshot =
+    activeScreenshots[activeScreenshotIndex] ?? activeScreenshots[0] ?? null;
 
   const marqueeText = localize(
     language,
@@ -1789,9 +1816,9 @@ export function ProjectsPage({ language, t }) {
                   type="button"
                   className={`proj-split-btn${isActive ? " is-active" : ""}`}
                   aria-pressed={isActive}
-                  onMouseEnter={() => setActiveId(project.id)}
-                  onFocus={() => setActiveId(project.id)}
-                  onClick={() => setActiveId(project.id)}
+                  onMouseEnter={() => selectProject(project.id)}
+                  onFocus={() => selectProject(project.id)}
+                  onClick={() => selectProject(project.id)}
                 >
                   <span className="proj-split-btn-name">{project.name}</span>
                   {isActive && (
@@ -1812,14 +1839,54 @@ export function ProjectsPage({ language, t }) {
           className="proj-preview-card"
           aria-live="polite"
         >
-          <div className="proj-preview-placeholder">
-            <span className="proj-preview-placeholder-icon">
-              <ActiveIcon size={28} aria-hidden="true" />
-            </span>
-            <span className="proj-preview-placeholder-title">
-              {activeProject.name}
-            </span>
-          </div>
+          {currentScreenshot ? (
+            <div className="proj-preview-gallery">
+              <div className="proj-preview-image-frame">
+                <img
+                  src={currentScreenshot.src}
+                  alt={`${activeProject.name} — ${currentScreenshot.label}`}
+                  className="proj-preview-img"
+                  loading="lazy"
+                />
+              </div>
+              {activeScreenshots.length > 1 && (
+                <div
+                  className="proj-preview-thumbs"
+                  role="tablist"
+                  aria-label={localize(
+                    language,
+                    "Captures d'écran du projet",
+                    "Project screenshots",
+                    "لقطات شاشة المشروع",
+                  )}
+                >
+                  {activeScreenshots.map((shot, idx) => (
+                    <button
+                      key={shot.src}
+                      type="button"
+                      role="tab"
+                      aria-selected={idx === activeScreenshotIndex}
+                      className={`proj-preview-thumb${idx === activeScreenshotIndex ? " is-active" : ""}`}
+                      onClick={() => setActiveScreenshotIndex(idx)}
+                      title={shot.label}
+                    >
+                      <img src={shot.src} alt="" loading="lazy" />
+                      <span>{shot.label}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="proj-preview-placeholder">
+              <span className="proj-preview-placeholder-icon">
+                <ActiveIcon size={28} aria-hidden="true" />
+              </span>
+              <span className="proj-preview-placeholder-title">
+                {activeProject.name}
+              </span>
+            </div>
+          )}
 
           <p className="proj-preview-desc">{activeProject.description}</p>
 
