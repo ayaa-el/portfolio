@@ -28,7 +28,6 @@ Projets réalisés :
 1. AquaSmart — Gestion Intelligente de l'Eau (IoT & Système Intelligent) : système connecté d'optimisation et de surveillance continue des flux d'eau en temps réel, avec détection d'anomalies/fuites, alertes instantanées, tableau de bord React et rapports d'économie. Technologies : React, Python, IoT, Dashboard (JavaScript ES6+, HTML5/CSS3).
 2. Maintenance Navale (Industrie Maritime) : plateforme d'aide à la décision pour le suivi technique, préventif et curatif d'une flotte (inventaire technique des navires, planification de maintenance préventive, gestion des interventions curatives, suivi du stock des pièces de rechange, rapports KPI MTBF/MTTR). Technologies : Java, PHP (Architecture MVC), SQL, UML.
 3. EMSI Catalogue : application mobile de commande avec scanner de QR codes.
-4. Application de Gestion de Pharmacie (Système d'Information Officinal) : automatisation intégrale des stocks, alertes péremptions, point de vente, gestion des ordonnances, fournisseurs et statistiques financières. Technologies : Java, Python, SQL, Gestion Stocks.
 
 Certifications :
 - DELF B2 : attestation officielle de langue française, niveau B2 (Institut français du Maroc, session 202301T, 15 février 2023).

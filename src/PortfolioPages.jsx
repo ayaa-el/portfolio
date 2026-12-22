@@ -17,7 +17,6 @@ import {
   Linkedin,
   Mail,
   MapPin,
-  Pill,
   Plus,
   RefreshCw,
   RotateCcw,
@@ -281,7 +280,7 @@ export function SimpleHomePage({ language, t, heroActive = true, onOpenIntro }) 
                 <p>
                   {t(description)}
                   {title === "Projets Réalisés" && (
-                    <> <em>AquaSmart</em>, <em>{t("Maintenance Navale")}</em>, <em>{t("Gestion de Pharmacie")}</em> {localize(language, "et", "and", "و")} <em>EMSI Catalogue</em>.</>
+                    <> <em>AquaSmart</em>, <em>{t("Maintenance Navale")}</em> {localize(language, "et", "and", "و")} <em>EMSI Catalogue</em>.</>
                   )}
                 </p>
                 <span className="home-timeline-link">
@@ -528,7 +527,6 @@ export function AboutPage({ language, t }) {
           {[
             ["AquaSmart", "AquaSmart", "AquaSmart"],
             ["Maintenance navale", "Naval maintenance", "صيانة السفن"],
-            ["Gestion de pharmacie", "Pharmacy management", "إدارة الصيدلية"],
             ["EMSI Catalogue", "EMSI Catalogue", "EMSI Catalogue"],
           ].map(([french, english, arabic]) => (
             <li key={french}>
@@ -1770,24 +1768,6 @@ export function ProjectsPage({ language, t }) {
         "تطبيق جوال للطلبات مع ماسح رموز QR.",
       ),
       tags: [],
-      href: githubProfileUrl,
-    },
-    {
-      id: "pharmacy",
-      icon: Pill,
-      name: localize(
-        language,
-        "Gestion de Pharmacie",
-        "Pharmacy Management",
-        "إدارة الصيدلية",
-      ),
-      description: localize(
-        language,
-        "L'exploitation quotidienne d'une officine pharmaceutique requiert une précision sans faille : surveillance stricte des dates de péremption, prévention des surstocks ou ruptures et délivrance conforme aux prescriptions.",
-        "Pharmacy operations require careful expiry-date monitoring, control of overstock and shortages, and accurate dispensing.",
-        "يتطلب العمل اليومي في الصيدلية مراقبة دقيقة لتواريخ الصلاحية وتفادي فائض المخزون أو نفاده وصرف الأدوية وفق الوصفات.",
-      ),
-      tags: ["Java", "Python", "SQL", "Gestion Stocks"],
       href: githubProfileUrl,
     },
   ];
