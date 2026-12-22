@@ -6035,7 +6035,7 @@ html[dir="rtl"] .guide-restore-btn {
 
 .proj-preview-thumbs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
   gap: 0.45rem;
 }
 

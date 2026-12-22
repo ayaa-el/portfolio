@@ -1705,6 +1705,28 @@ export function ProjectsPage({ language, t }) {
       description: localize(language, ...projectData[0].context),
       tags: projectData[0].tags,
       href: githubProfileUrl,
+      screenshots: [
+        {
+          src: "/projects/aquasmart/aquasmart-home.jpg",
+          label: localize(language, "Accueil", "Home", "الرئيسية"),
+        },
+        {
+          src: "/projects/aquasmart/aquasmart-overview.jpg",
+          label: localize(language, "Présentation", "Overview", "تقديم"),
+        },
+        {
+          src: "/projects/aquasmart/aquasmart-login.jpg",
+          label: localize(language, "Connexion", "Login", "تسجيل الدخول"),
+        },
+        {
+          src: "/projects/aquasmart/aquasmart-dashboard.jpg",
+          label: localize(language, "Tableau de bord", "Dashboard", "لوحة التحكم"),
+        },
+        {
+          src: "/projects/aquasmart/aquasmart-releve.jpg",
+          label: localize(language, "Nouveau relevé", "New reading", "قراءة جديدة"),
+        },
+      ],
     },
     {
       id: "naval",
