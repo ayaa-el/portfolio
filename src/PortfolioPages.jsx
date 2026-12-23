@@ -1764,12 +1764,43 @@ export function ProjectsPage({ language, t }) {
       name: "EMSI Catalogue",
       description: localize(
         language,
-        "Application mobile de commande avec scanner de QR codes.",
-        "Mobile ordering application with QR code scanner.",
-        "تطبيق جوال للطلبات مع ماسح رموز QR.",
+        "Application mobile de catalogue et de gestion de commandes : consultation d'articles, création de panier, enregistrement des commandes, connexion, scan de QR codes, biométrie et localisation.",
+        "Mobile catalog and order management application: browsing items, creating a cart, saving orders, login, QR code scanning, biometrics, and location.",
+        "تطبيق جوال للكتالوج وإدارة الطلبات: تصفح المنتجات، إنشاء سلة التسوق، تسجيل الطلبات، تسجيل الدخول، مسح رموز QR، القياسات الحيوية وتحديد الموقع.",
       ),
-      tags: [],
+      tags: [
+        "React Native",
+        "Expo",
+        "TypeScript",
+        "JavaScript",
+        "Expo Router",
+        "SQLite",
+        "Zustand",
+        "Redux Toolkit",
+      ],
       href: githubProfileUrl,
+      screenshots: [
+        {
+          src: "/projects/emsi-catalogue/emsi-catalogue.png",
+          label: localize(language, "Catalogue", "Catalog", "الكتالوج"),
+        },
+        {
+          src: "/projects/emsi-catalogue/emsi-panier.png",
+          label: localize(language, "Panier", "Cart", "السلة"),
+        },
+        {
+          src: "/projects/emsi-catalogue/emsi-commandes.png",
+          label: localize(language, "Commandes", "Orders", "الطلبات"),
+        },
+        {
+          src: "/projects/emsi-catalogue/emsi-login.png",
+          label: localize(language, "Connexion", "Login", "تسجيل الدخول"),
+        },
+        {
+          src: "/projects/emsi-catalogue/emsi-parametres.png",
+          label: localize(language, "Paramètres", "Settings", "الإعدادات"),
+        },
+      ],
     },
     {
       id: "smarttech-assist",
