@@ -280,7 +280,7 @@ export function SimpleHomePage({ language, t, heroActive = true, onOpenIntro }) 
                 <p>
                   {t(description)}
                   {title === "Projets Réalisés" && (
-                    <> <em>AquaSmart</em>, <em>{t("Maintenance Navale")}</em> {localize(language, "et", "and", "و")} <em>EMSI Catalogue</em>.</>
+                    <> <em>AquaSmart</em>, <em>{t("Maintenance Navale")}</em>, <em>EMSI Catalogue</em> {localize(language, "et", "and", "و")} <em>SmartTech Assist</em>.</>
                   )}
                 </p>
                 <span className="home-timeline-link">
@@ -528,6 +528,7 @@ export function AboutPage({ language, t }) {
             ["AquaSmart", "AquaSmart", "AquaSmart"],
             ["Maintenance navale", "Naval maintenance", "صيانة السفن"],
             ["EMSI Catalogue", "EMSI Catalogue", "EMSI Catalogue"],
+            ["SmartTech Assist", "SmartTech Assist", "SmartTech Assist"],
           ].map(([french, english, arabic]) => (
             <li key={french}>
               <a href="#projects">{localize(language, french, english, arabic)}</a>
@@ -1769,6 +1770,50 @@ export function ProjectsPage({ language, t }) {
       ),
       tags: [],
       href: githubProfileUrl,
+    },
+    {
+      id: "smarttech-assist",
+      icon: Wrench,
+      name: "SmartTech Assist",
+      description: localize(
+        language,
+        "Application mobile et web de support informatique dédiée aux PC personnels des étudiants de l'EMSI : 3 espaces (Étudiant, Technicien, Administrateur), diagnostic IA guidé, priorisation automatique des tickets, gestion des rendez-vous et devis de pièces.",
+        "Mobile and web IT support application for EMSI students' personal PCs: 3 spaces (Student, Technician, Administrator), guided AI diagnosis, automatic ticket prioritization, appointment management, and spare-parts quotes.",
+        "تطبيق جوال وويب للدعم المعلوماتي مخصص لأجهزة الحاسوب الشخصية لطلبة EMSI: 3 فضاءات (طالب، تقني، مدير)، تشخيص موجه بالذكاء الاصطناعي، ترتيب تلقائي للتذاكر، إدارة المواعيد وعروض أسعار قطع الغيار.",
+      ),
+      tags: [
+        "React Native",
+        "Expo",
+        "TypeScript",
+        "Node.js",
+        "Express",
+        "Prisma",
+        "MySQL",
+        "Docker",
+      ],
+      href: githubProfileUrl,
+      screenshots: [
+        {
+          src: "/projects/smarttech/smarttech-home.png",
+          label: localize(language, "Accueil", "Home", "الرئيسية"),
+        },
+        {
+          src: "/projects/smarttech/smarttech-demande.png",
+          label: localize(language, "Demande", "Request", "طلب جديد"),
+        },
+        {
+          src: "/projects/smarttech/smarttech-tickets.png",
+          label: localize(language, "Tickets", "Tickets", "التذاكر"),
+        },
+        {
+          src: "/projects/smarttech/smarttech-tech.png",
+          label: localize(language, "Technicien & QR", "Technician & QR", "التقني وQR"),
+        },
+        {
+          src: "/projects/smarttech/smarttech-login.png",
+          label: localize(language, "Connexion", "Login", "تسجيل الدخول"),
+        },
+      ],
     },
   ];
 
